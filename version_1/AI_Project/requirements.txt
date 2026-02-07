@@ -1,0 +1,8 @@
+# Ultimate Tic Tac Toe AI - Dependencies
+
+# Required
+pygame==2.6.1
+
+# Optional (for advanced features)
+# numpy>=1.21.0  # For bitboard optimizations
+# torch>=2.0.0   # For neural network approaches
