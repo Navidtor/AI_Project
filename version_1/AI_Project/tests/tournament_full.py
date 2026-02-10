@@ -9,6 +9,7 @@ Usage:
     python tournament.py              # Quick tournament
     python tournament.py full         # Full tournament (more games)
     python tournament.py benchmark    # Performance benchmark
+    python tournament.py timing        # Per-move timing benchmark
 """
 
 import sys
@@ -512,6 +513,10 @@ def main():
         full_tournament()
     elif "benchmark" in args:
         benchmark_engines()
+    elif "timing" in args:
+        from tests.benchmark import PerformanceBenchmark
+        bench = PerformanceBenchmark()
+        bench.benchmark_move_timing()
     else:
         quick_tournament()
 

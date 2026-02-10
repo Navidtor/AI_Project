@@ -318,6 +318,12 @@ CONTROLS (Pygame):
 • Click on valid cells to make moves
 • Valid cells are highlighted
 
+BENCHMARKS:
+-----------
+• Run per-move timing benchmark: python run_tests.py timing
+• Measures avg/total/std-dev thinking time per algorithm
+• Algorithms: Competition, MCTS, Minimax, Hybrid
+
 ONLINE PLAY:
 ------------
 1. Start the server (option 8)

@@ -219,6 +219,7 @@ python run_tests.py all
 - `robustness` - Edge cases
 - `server` - Server compatibility
 - `defensive` - Defensive tactics
+- `timing` - Per-move timing benchmark (avg/total/std dev)
 - `competition` - Full readiness check
 
 ---

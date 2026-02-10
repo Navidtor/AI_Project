@@ -7,6 +7,7 @@ Comprehensive benchmarking of AI engine performance including:
 - Time management accuracy
 - Memory efficiency
 - Decision quality metrics
+- Per-move timing (total, average, std dev per algorithm)
 """
 
 import sys
@@ -23,6 +24,7 @@ from ai_engine.utils.game_state import GameState, Move
 from ai_engine.algorithms.mcts import MCTSEngine
 from ai_engine.algorithms.minimax import MinimaxEngine
 from ai_engine.algorithms.hybrid import HybridEngine
+from ai_engine.algorithms.competition import CompetitionEngine
 
 
 @dataclass
@@ -254,6 +256,86 @@ class PerformanceBenchmark:
         
         print("\n✓ Memory benchmark passed (no crashes)")
     
+    def benchmark_move_timing(self, time_limit: float = 1.0, num_games: int = 1):
+        """
+        Play full games for each algorithm and measure per-move thinking time.
+        Prints total, average, min, max, and standard deviation per algorithm.
+        """
+        print("\n" + "=" * 70)
+        print("  PER-MOVE TIMING BENCHMARK")
+        print("=" * 70)
+        print(f"\n  Time limit per move: {time_limit}s")
+        print(f"  Games per algorithm: {num_games}")
+        
+        algorithms = {
+            'Competition': lambda: CompetitionEngine(time_limit=time_limit),
+            'MCTS':        lambda: MCTSEngine(time_limit=time_limit),
+            'Minimax':     lambda: MinimaxEngine(max_depth=6, time_limit=time_limit),
+            'Hybrid':      lambda: HybridEngine(time_limit=time_limit),
+        }
+        
+        all_timing = {}  # algo_name -> list of move times
+        
+        for algo_name, factory in algorithms.items():
+            print(f"\n  ── {algo_name} ──")
+            move_times: List[float] = []
+            
+            for g in range(num_games):
+                state = GameState()
+                move_num = 0
+                
+                while not state.is_terminal():
+                    engine = factory()
+                    
+                    start = time.time()
+                    move = engine.get_best_move(state)
+                    elapsed = time.time() - start
+                    
+                    if move is None:
+                        break
+                    
+                    move_num += 1
+                    move_times.append(elapsed)
+                    state.make_move(move)
+                
+                winner = state.winner if state.winner else 'Draw'
+                print(f"    Game {g+1}: {move_num} moves, winner={winner}")
+            
+            all_timing[algo_name] = move_times
+            
+            # Print detailed per-move list
+            if move_times:
+                print(f"\n    Move times ({len(move_times)} moves):")
+                for i, t in enumerate(move_times, 1):
+                    print(f"      Move {i:3d}: {t:.4f}s")
+        
+        # ── Summary table ──
+        print("\n" + "=" * 70)
+        print("  TIMING SUMMARY")
+        print("=" * 70)
+        print(f"\n  {'Algorithm':<14} {'Moves':>6} {'Total(s)':>10} {'Avg(s)':>10} "
+              f"{'StdDev(s)':>10} {'Min(s)':>9} {'Max(s)':>9}")
+        print("  " + "-" * 68)
+        
+        for algo_name, times in all_timing.items():
+            if not times:
+                print(f"  {algo_name:<14}  (no data)")
+                continue
+            
+            n = len(times)
+            total = sum(times)
+            avg = total / n
+            variance = sum((t - avg) ** 2 for t in times) / n
+            std_dev = variance ** 0.5
+            mn = min(times)
+            mx = max(times)
+            
+            print(f"  {algo_name:<14} {n:>6} {total:>10.3f} {avg:>10.4f} "
+                  f"{std_dev:>10.4f} {mn:>9.4f} {mx:>9.4f}")
+        
+        print("  " + "-" * 68)
+        print()
+    
     def run_all(self):
         """Run all benchmarks."""
         self.benchmark_mcts_throughput()
@@ -261,6 +343,7 @@ class PerformanceBenchmark:
         self.benchmark_time_accuracy(samples=5)
         self.benchmark_position_variety()
         self.benchmark_memory()
+        self.benchmark_move_timing()
         
         print("\n" + "=" * 60)
         print("  ALL BENCHMARKS COMPLETE! ✓")
@@ -293,6 +376,8 @@ def main():
         benchmark.benchmark_position_variety()
     elif "memory" in args:
         benchmark.benchmark_memory()
+    elif "timing" in args:
+        benchmark.benchmark_move_timing()
     else:
         benchmark.run_all()
 

@@ -6,6 +6,7 @@ Usage:
     python run_tests.py              # Run all basic tests
     python run_tests.py quick        # Run quick tests only
     python run_tests.py benchmark    # Run performance benchmarks
+    python run_tests.py timing       # Run per-move timing benchmark
     python run_tests.py advanced     # Run advanced AI tests
     python run_tests.py tournament   # Run tournament simulation
     python run_tests.py stress       # Run stress tests
@@ -93,6 +94,17 @@ def run_benchmark():
         print(f"  Move: {move}")
     
     print("\n✓ Benchmark complete")
+
+
+def run_timing_benchmark():
+    """Run per-move timing benchmark"""
+    print("\n" + "=" * 50)
+    print("PER-MOVE TIMING BENCHMARK")
+    print("=" * 50)
+    
+    from tests.benchmark import PerformanceBenchmark
+    benchmark = PerformanceBenchmark()
+    benchmark.benchmark_move_timing()
 
 
 def run_quick_tests():
@@ -312,6 +324,8 @@ def main():
         run_server_compat_tests()
     elif "defensive" in args:
         run_defensive_tests()
+    elif "timing" in args:
+        run_timing_benchmark()
     elif "fulltournament" in args:
         run_full_tournament()
     elif "all" in args:
@@ -333,7 +347,6 @@ def main():
         
         print("\n" + "=" * 60)
         print("  🎉 ALL COMPREHENSIVE TESTS PASSED! ✓")
-        print("  Your AI is ready for 1000+ user competition!")
         print("=" * 60 + "\n")
     else:
         # Run basic tests
@@ -352,6 +365,7 @@ def main():
         print("    python run_tests.py performance   # Performance profiling")
         print("    python run_tests.py enhancements  # Enhanced features (Opening Book, RAVE)")
         print("    python run_tests.py competition   # Competition readiness")
+        print("    python run_tests.py timing        # Per-move timing benchmark")
         print("    python run_tests.py all           # Run ALL tests")
         print("")
 

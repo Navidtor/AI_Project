@@ -35,12 +35,14 @@ python games/terminal_game.py
 ```
 
 Features:
+
 - 🎨 Colored interface with ASCII art (Windows compatible)
 - 📊 Win probability display
 - 💡 Hint system
 - 🎯 Multiple difficulty levels
 
 Board Display Example:
+
 ```
         Board 0         Board 1         Board 2
         0   1   2       0   1   2       0   1   2
@@ -70,11 +72,13 @@ Note: The Pygame window is 540x540 pixels (compact size for better display on mo
 ### Option 4: Online Mode (Competition)
 
 **Terminal 1 - Server:**
+
 ```bash
 python OnlineCode/server.py
 ```
 
 **Terminal 2 - Smart AI (Competition Mode - RECOMMENDED):**
+
 ```bash
 python OnlineCode/client_ai_smart.py                    # Default: competition mode
 python OnlineCode/client_ai_smart.py --algorithm competition  # Explicit
@@ -82,12 +86,14 @@ python OnlineCode/client_ai_smart.py --aggression 1.3  # More aggressive
 ```
 
 **Competition Mode Features:**
+
 - ⚡ Instant win detection - responds immediately to winning moves
 - 🎯 Aggressive play - avoids draws, creates threats
 - ⏱️ Fast response - wins tiebreakers with better performance
 - 🏆 Tournament optimized - designed to beat other AI agents
 
 **Terminal 3 - Opponent:**
+
 ```bash
 python OnlineCode/client_human.py     # Human player
 # OR
@@ -110,6 +116,7 @@ python run_tests.py all
 ```
 
 ### Expected Competition Readiness Output:
+
 ```
 ✅ ALL CHECKS PASSED - READY FOR COMPETITION!
 - Time limit: 5.00s ✓
@@ -153,13 +160,13 @@ AI_Project/
 
 ## 🧠 Algorithm Selection
 
-| Algorithm | Command | Best For |
-|-----------|---------|----------|
-| **Competition** | `--algorithm competition` | **Tournaments (DEFAULT)** ⭐ |
-| **Enhanced MCTS** | `--algorithm enhanced` | Strong general play |
-| **MCTS** | `--algorithm mcts` | General play |
-| **Hybrid** | `--algorithm hybrid` | Adaptive play |
-| **Minimax** | `--algorithm minimax` | Tactical endgames |
+| Algorithm         | Command                   | Best For                     |
+| ----------------- | ------------------------- | ---------------------------- |
+| **Competition**   | `--algorithm competition` | **Tournaments (DEFAULT)** ⭐ |
+| **Enhanced MCTS** | `--algorithm enhanced`    | Strong general play          |
+| **MCTS**          | `--algorithm mcts`        | General play                 |
+| **Hybrid**        | `--algorithm hybrid`      | Adaptive play                |
+| **Minimax**       | `--algorithm minimax`     | Tactical endgames            |
 
 ```bash
 # Use competition mode (default, recommended for tournaments)
@@ -173,31 +180,34 @@ python OnlineCode/client_ai_smart.py --algorithm enhanced
 
 ## 📊 Test Suites Available
 
-| Command | Description | Time |
-|---------|-------------|------|
-| `quick` | Sanity check | 5s |
-| `(default)` | Basic tests | 30s |
-| `advanced` | AI behavior | 1m |
-| `tournament` | AI tournament | 2m |
-| `stress` | Stability | 2m |
-| `performance` | Benchmarks | 2m |
-| `enhancements` | New features | 30s |
-| `robustness` | Edge cases | 30s |
-| `server` | Server compat | 10s |
-| `defensive` | Tactics | 30s |
-| `competition` | Full check | 2m |
-| `all` | Everything | 10m |
+| Command        | Description     | Time |
+| -------------- | --------------- | ---- |
+| `quick`        | Sanity check    | 5s   |
+| `(default)`    | Basic tests     | 30s  |
+| `advanced`     | AI behavior     | 1m   |
+| `tournament`   | AI tournament   | 2m   |
+| `stress`       | Stability       | 2m   |
+| `performance`  | Benchmarks      | 2m   |
+| `enhancements` | New features    | 30s  |
+| `robustness`   | Edge cases      | 30s  |
+| `server`       | Server compat   | 10s  |
+| `defensive`    | Tactics         | 30s  |
+| `timing`       | Per-move timing | 5m   |
+| `competition`  | Full check      | 2m   |
+| `all`          | Everything      | 10m  |
 
 ---
 
 ## ⚙️ Configuration
 
 ### Time Limit
+
 ```bash
 python OnlineCode/client_ai_smart.py --time 5.0
 ```
 
 ### Server Address
+
 ```bash
 python OnlineCode/client_ai_smart.py --server 192.168.1.100 --port 5555
 ```
@@ -231,26 +241,26 @@ python client_ai_smart.py   # AI player
 
 ### Common Device-Side Issues
 
-| Issue | Cause | Solution |
-|-------|-------|----------|
-| `ModuleNotFoundError: pygame` | Pygame not installed | `pip install pygame==2.6.1` |
-| `Connection refused` | Server not running | Start server first |
-| `Address already in use` | Port 5555 occupied | Kill process or change PORT |
-| `No available video device` | Headless/SSH | Use machine with display |
-| `[WinError 10048]` | Windows port conflict | Restart or change port |
-| `[Errno 98]` | Linux port in use | `kill $(lsof -t -i:5555)` |
-| Firewall blocking | Network rules | Allow Python through firewall |
+| Issue                         | Cause                 | Solution                      |
+| ----------------------------- | --------------------- | ----------------------------- |
+| `ModuleNotFoundError: pygame` | Pygame not installed  | `pip install pygame==2.6.1`   |
+| `Connection refused`          | Server not running    | Start server first            |
+| `Address already in use`      | Port 5555 occupied    | Kill process or change PORT   |
+| `No available video device`   | Headless/SSH          | Use machine with display      |
+| `[WinError 10048]`            | Windows port conflict | Restart or change port        |
+| `[Errno 98]`                  | Linux port in use     | `kill $(lsof -t -i:5555)`     |
+| Firewall blocking             | Network rules         | Allow Python through firewall |
 
 ### Quick Fixes
 
-| Issue | Solution |
-|-------|----------|
-| "Connection refused" | Start server first: `python server.py` |
-| "No module ai_engine" | Run from AI_Project directory |
-| Slow moves | Use MCTS or Enhanced MCTS |
-| Tests failing | Run `python setup.py` |
-| Port in use (Linux) | `kill $(lsof -t -i:5555)` |
-| Port in use (Windows) | Restart or use different port |
+| Issue                 | Solution                               |
+| --------------------- | -------------------------------------- |
+| "Connection refused"  | Start server first: `python server.py` |
+| "No module ai_engine" | Run from AI_Project directory          |
+| Slow moves            | Use MCTS or Enhanced MCTS              |
+| Tests failing         | Run `python setup.py`                  |
+| Port in use (Linux)   | `kill $(lsof -t -i:5555)`              |
+| Port in use (Windows) | Restart or use different port          |
 
 ### Server Code Status
 

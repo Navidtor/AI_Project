@@ -67,7 +67,7 @@ AI_Project/
 │   ├── test_server_compat.py     # ⭐ Server compatibility tests
 │   ├── test_defensive_tactics.py # ⭐ Defensive tactics tests
 │   ├── test_game_replay.py       # ⭐ Game replay tests
-│   ├── benchmark.py              # ⭐ Performance benchmarks
+│   ├── benchmark.py              # ⭐ Performance benchmarks (incl. per-move timing)
 │   └── tournament_full.py        # ⭐ Full tournament system
 │
 ├── Doc/
@@ -153,6 +153,7 @@ move = engine.get_best_move(state)
 ```
 
 **Features:**
+
 - **Instant win detection** - responds immediately to winning moves
 - **Aggressive play** - favors moves that create threats and avoid draws
 - **Early termination** - stops searching when best move is clear
@@ -173,6 +174,7 @@ move = engine.get_best_move(state)
 ```
 
 **Features:**
+
 - RAVE (Rapid Action Value Estimation) for faster convergence
 - Opening book for optimal first 4 moves
 - Progressive bias using heuristics
@@ -213,17 +215,18 @@ move = engine.get_best_move(state)
 
 ## 📊 Algorithm Comparison
 
-| Algorithm | Strength | Speed | Best Use Case |
-|-----------|----------|-------|---------------|
-| **Competition Engine** | ⭐⭐⭐⭐⭐ | Very Fast | **Tournaments (RECOMMENDED)** |
-| **Enhanced MCTS + RAVE** | ⭐⭐⭐⭐⭐ | Fast | Strong general play |
-| **MCTS** | ⭐⭐⭐⭐ | Fast | General play |
-| **Hybrid** | ⭐⭐⭐⭐ | Medium | Adaptive play |
-| **Minimax** | ⭐⭐⭐ | Slow | Endgame, learning |
+| Algorithm                | Strength   | Speed     | Best Use Case                 |
+| ------------------------ | ---------- | --------- | ----------------------------- |
+| **Competition Engine**   | ⭐⭐⭐⭐⭐ | Very Fast | **Tournaments (RECOMMENDED)** |
+| **Enhanced MCTS + RAVE** | ⭐⭐⭐⭐⭐ | Fast      | Strong general play           |
+| **MCTS**                 | ⭐⭐⭐⭐   | Fast      | General play                  |
+| **Hybrid**               | ⭐⭐⭐⭐   | Medium    | Adaptive play                 |
+| **Minimax**              | ⭐⭐⭐     | Slow      | Endgame, learning             |
 
 ### Why Competition Engine Wins Tiebreakers
 
 When two agents draw, tiebreakers often consider:
+
 1. **Response time** - Competition engine responds faster on obvious moves
 2. **Decisiveness** - Aggressive play avoids unnecessary draws
 3. **Stability** - Consistent performance under pressure
@@ -231,9 +234,11 @@ When two agents draw, tiebreakers often consider:
 ## 🎮 Game Modes
 
 ### Terminal Game (New!)
+
 ```bash
 python games/terminal_game.py
 ```
+
 - Beautiful colored interface with ASCII characters (Windows compatible)
 - Properly aligned board display
 - Win probability display
@@ -241,6 +246,7 @@ python games/terminal_game.py
 - Multiple difficulty levels
 
 **Board Display Format:**
+
 ```
         Board 0         Board 1         Board 2
         0   1   2       0   1   2       0   1   2
@@ -252,24 +258,29 @@ python games/terminal_game.py
 ```
 
 **How to read coordinates:**
+
 - Board: The 3x3 grid of large squares (0, 1, 2)
 - Cell: Position within a board (row 0-2, col 0-2)
 - Move format: `board_row board_col cell_row cell_col`
 - Example: `1 1 0 0` = Board at row 1, col 1, cell at row 0, col 0
 
 ### AI Battle (New!)
+
 ```bash
 python games/ai_battle.py           # Watch AI vs AI
 python games/ai_battle.py --tournament  # Run tournament
 ```
+
 - Visual game progress
 - Algorithm comparison
 - Win statistics
 
 ### Position Analyzer (New!)
+
 ```bash
 python games/position_analyzer.py
 ```
+
 - Analyze any position
 - Get move suggestions
 - See win probabilities
@@ -289,6 +300,7 @@ python run_tests.py enhancements # Opening Book, RAVE, Win Probability
 python run_tests.py robustness   # Edge cases & validation
 python run_tests.py server       # Server compatibility
 python run_tests.py defensive    # Defensive tactics
+python run_tests.py timing       # Per-move timing benchmark (avg/total/std dev)
 python run_tests.py competition  # Full competition readiness
 python run_tests.py all          # ALL tests (5-10 minutes)
 ```
@@ -300,6 +312,7 @@ python run_tests.py competition
 ```
 
 Expected output:
+
 ```
 ✅ ALL CHECKS PASSED - READY FOR COMPETITION!
 - Time limit: < 5 seconds ✓
@@ -310,13 +323,14 @@ Expected output:
 
 ## 📈 Performance
 
-| Metric | Value |
-|--------|-------|
-| Move time | < 5 seconds ✅ |
-| Win rate vs random | 100% ✅ |
-| MCTS iterations/sec | ~50-100 |
-| Opening book moves | 4 |
-| Stability | 0 crashes ✅ |
+| Metric              | Value                               |
+| ------------------- | ----------------------------------- |
+| Move time           | < 5 seconds ✅                      |
+| Win rate vs random  | 100% ✅                             |
+| MCTS iterations/sec | ~50-100                             |
+| Opening book moves  | 4                                   |
+| Stability           | 0 crashes ✅                        |
+| Per-move timing     | Avg/StdDev tracked per algorithm ✅ |
 
 ## ⚙️ Configuration
 
@@ -378,61 +392,67 @@ python client_ai_smart.py  # AI player
 
 ### Network Configuration
 
-| Setting | Default | Description |
-|---------|---------|-------------|
-| `HOST` | `0.0.0.0` | Server listens on all interfaces |
-| `PORT` | `5555` | Default port number |
-| `SERVER_IP` | `127.0.0.1` | Client connects to localhost |
+| Setting     | Default     | Description                      |
+| ----------- | ----------- | -------------------------------- |
+| `HOST`      | `0.0.0.0`   | Server listens on all interfaces |
+| `PORT`      | `5555`      | Default port number              |
+| `SERVER_IP` | `127.0.0.1` | Client connects to localhost     |
 
 **For Remote Play:** Change `SERVER_IP` in client files to the server's IP address.
 
 ### Server Protocol
 
-| Message Type | Direction | Description |
-|--------------|-----------|-------------|
-| `IDENTIFY` | Server → Client | Assigns player symbol (X/O) |
-| `STATE` | Server → Client | Game state broadcast |
-| `MOVE` | Client → Server | Player move `(br, bc, lr, lc)` |
-| `REJECT` | Server → Client | Invalid move with reason |
+| Message Type | Direction       | Description                    |
+| ------------ | --------------- | ------------------------------ |
+| `IDENTIFY`   | Server → Client | Assigns player symbol (X/O)    |
+| `STATE`      | Server → Client | Game state broadcast           |
+| `MOVE`       | Client → Server | Player move `(br, bc, lr, lc)` |
+| `REJECT`     | Server → Client | Invalid move with reason       |
 
 ## 🔧 Troubleshooting
 
 ### Common Device-Side Issues
 
-| Issue | Cause | Solution |
-|-------|-------|----------|
-| `ModuleNotFoundError: pygame` | Pygame not installed | `pip install pygame==2.6.1` |
-| `Connection refused` | Server not running | Start server first: `python server.py` |
-| `Address already in use` | Port 5555 occupied | Kill other process or change PORT |
-| `pygame.error: No available video device` | No display (headless) | Use a machine with display |
-| `OSError: [WinError 10048]` | Windows port conflict | Restart or use different port |
-| `OSError: [Errno 98]` | Linux port in use | `kill $(lsof -t -i:5555)` or wait |
-| Firewall blocking | Network restriction | Allow Python through firewall |
+| Issue                                     | Cause                 | Solution                               |
+| ----------------------------------------- | --------------------- | -------------------------------------- |
+| `ModuleNotFoundError: pygame`             | Pygame not installed  | `pip install pygame==2.6.1`            |
+| `Connection refused`                      | Server not running    | Start server first: `python server.py` |
+| `Address already in use`                  | Port 5555 occupied    | Kill other process or change PORT      |
+| `pygame.error: No available video device` | No display (headless) | Use a machine with display             |
+| `OSError: [WinError 10048]`               | Windows port conflict | Restart or use different port          |
+| `OSError: [Errno 98]`                     | Linux port in use     | `kill $(lsof -t -i:5555)` or wait      |
+| Firewall blocking                         | Network restriction   | Allow Python through firewall          |
 
 ### "Connection refused" error
+
 - Make sure the server is running first
 - Check SERVER_IP and PORT match
 - Verify firewall allows connections
 
 ### AI moves slowly
+
 - Use MCTS or Enhanced MCTS (fastest)
 - Reduce TIME_LIMIT (default: 5.0s)
 - Avoid Minimax for complex positions
 
 ### "No module named ai_engine"
+
 - Run from the AI_Project directory
 - Or use: `python -m ai_engine`
 
 ### Tests failing
+
 - Run `python setup.py` to check dependencies
 - Run `python run_tests.py quick` first
 
 ### Server won't start
+
 - Check if port 5555 is already in use
 - Linux: `lsof -i :5555` to see what's using it
 - Windows: `netstat -ano | findstr :5555`
 
 ### Clients can't connect
+
 - Ensure server shows "Server started on port 5555"
 - Check both are on same network (for remote play)
 - Try `ping <server_ip>` to test connectivity

@@ -647,6 +647,13 @@ def run_all_tests():
     print("=" * 40)
     competition_readiness_check()
     
+    print("\n" + "=" * 40)
+    print("  PER-MOVE TIMING")
+    print("=" * 40)
+    from tests.benchmark import PerformanceBenchmark
+    timing_bench = PerformanceBenchmark()
+    timing_bench.benchmark_move_timing(time_limit=0.5, num_games=1)
+    
     print("\n" + "=" * 60)
     print("  ALL PERFORMANCE TESTS COMPLETE! ✓")
     print("=" * 60 + "\n")
