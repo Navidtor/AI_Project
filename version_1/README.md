@@ -269,12 +269,12 @@ python client_ai_smart.py   # AI
 
    ```bash
    python server.py
-   # Note the IP address (e.g., 192.168.1.100)
+   # Note the IP address (e.g., [IP_ADDRESS])
    ```
 
 2. **On Client Machines:**
    - Edit `SERVER_IP` in client file to server's IP
-   - Or use command line: `python client_ai_smart.py --host 192.168.1.100`
+   - Or use command line: `python client_ai_smart.py --host [IP_ADDRESS]`
 
 ---
 
@@ -319,16 +319,6 @@ This AI has been tested and verified:
 - ✅ Edge cases handled
 
 **Server Code Status:**
-
----
-
-## 📚 Documentation
-
-- **[PROJECT_README.md](AI_Project/PROJECT_README.md)** - Detailed documentation
-- **[QUICKSTART.md](AI_Project/QUICKSTART.md)** - Quick start guide
-- **[Doc/AI140401_PF.pdf](AI_Project/Doc/AI140401_PF.pdf)** - Project specification
-
----
 
 ## 🎮 Game Rules
 
